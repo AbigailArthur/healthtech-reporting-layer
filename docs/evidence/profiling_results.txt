@@ -1,0 +1,178 @@
+=== P01 Orphan references (no matching parent row; no foreign keys exist) ===
+                reference                | orphan_rows
+-----------------------------------------+-------------
+ billing.encounter_id -> encounters      |         311
+ diagnoses.encounter_id -> encounters    |           0
+ encounters.department_id -> departments |           0
+ encounters.patient_id -> patients       |          95
+ encounters.provider_id -> providers     |         240
+ encounters.specialty_id -> specialties  |           0
+ procedures.encounter_id -> encounters   |           0
+(7 rows)
+
+=== P02 Encounters with no diagnosis and no bill ===
+ no_diagnosis | no_bill | neither
+--------------+---------+---------
+         2806 |    2806 |    2806
+(1 row)
+
+=== P03 Billing rows per encounter, and exact duplicates (same encounter, amount, date) ===
+ bill_rows | encounters | with_exact_duplicate
+-----------+------------+----------------------
+         1 |     135770 |                    0
+         2 |        421 |                  420
+(2 rows)
+
+=== P04 Charge amounts: negatives, overpayments, range by visit type ===
+ visit_type | bills | negative_charge | paid_more_than_charged | min_charge | median_charge | max_charge
+------------+-------+-----------------+------------------------+------------+---------------+------------
+ emergency  | 28361 |              33 |                     21 |   -4627.11 |       1338.86 |    9745.03
+ inpatient  | 29300 |              33 |                    357 |  -23317.01 |       6236.55 |   49438.13
+ outpatient | 78640 |              75 |                     58 |    -392.38 |        220.32 |     400.00
+(3 rows)
+
+=== P05 Payment status versus paid amount ===
+ payment_status | bills | paid_zero | paid_in_full | paid_partly
+----------------+-------+-----------+--------------+-------------
+ outstanding    | 27444 |      4861 |         9004 |       13546
+ paid           | 54113 |      9056 |        17759 |       27209
+ partially_paid | 27947 |      4573 |         8910 |       14069
+ written_off    | 27108 |      4542 |         8923 |       13599
+(4 rows)
+
+=== P06 encounters.department_id missing, by period ===
+ department_id | encounters | first_admission | last_admission
+---------------+------------+-----------------+----------------
+ missing       |      57434 | 2024-09-01      | 2025-06-30
+ present       |      81254 | 2025-07-01      | 2026-08-31
+(2 rows)
+
+=== P07 Encounter dates: open encounters and discharge before admission ===
+ visit_type | encounters | never_discharged | discharged_before_admitted | multi_day
+------------+------------+------------------+----------------------------+-----------
+ emergency  |      28542 |              115 |                         37 |     23128
+ inpatient  |      29470 |              450 |                         41 |     23829
+ outpatient |      80676 |                0 |                        102 |         0
+(3 rows)
+
+=== P08 Specialty disagreements on the same encounter ===
+ encounters_checked | encounter_vs_provider_specialty | encounter_vs_department_specialty
+--------------------+---------------------------------+-----------------------------------
+             138448 |                            1397 |                              2673
+(1 row)
+
+=== P09 Procedures performed by a provider other than the encounter provider ===
+ procedures | different_provider
+------------+--------------------
+     126377 |                208
+(1 row)
+
+=== P10 Diagnoses and procedures dated outside their encounter ===
+   source   | before_admission | after_discharge
+------------+------------------+-----------------
+ diagnoses  |                0 |             314
+ procedures |                0 |             159
+(2 rows)
+
+=== P11 ICD-10 code formatting (with and without the dot) ===
+ rows_with_dot | rows_without_dot | distinct_codes_as_stored | distinct_codes_normalised
+---------------+------------------+--------------------------+---------------------------
+        202341 |            15114 |                       37 |                        20
+(1 row)
+
+=== P12 Primary diagnoses per encounter, and repeated codes within an encounter ===
+ primary_diagnoses | encounters
+-------------------+------------
+                 0 |       2806
+                 1 |     134367
+                 2 |       1513
+                 3 |          2
+(4 rows)
+
+ encounter_code_pairs_repeated
+-------------------------------
+                          2100
+(1 row)
+
+=== P13 Patient sex codes ===
+ sex_as_stored | patients
+---------------+----------
+ F             |     6713
+ M             |     6557
+ f             |     3511
+ m             |     3467
+ Female        |     3431
+ U             |     3403
+ 1             |     3375
+ (null)        |     3372
+ Male          |     3354
+ 2             |     3337
+(10 rows)
+
+=== P14 Impossible or implausible patient dates (anchored to the last admission in the extract) ===
+ born_after_extract_end | born_after_registration | older_than_120
+------------------------+-------------------------+----------------
+                     28 |                    1645 |             70
+(1 row)
+
+ encounters_before_patient_birth
+---------------------------------
+                             139
+(1 row)
+
+=== P15 Probable duplicate patients (same first name, last name and date of birth) ===
+ duplicate_groups | patient_rows | groups_also_same_city_and_region
+------------------+--------------+----------------------------------
+              240 |          481 |                              201
+(1 row)
+
+ first_names | last_names | birth_dates | patients
+-------------+------------+-------------+----------
+          56 |         50 |       22908 |    40520
+(1 row)
+
+=== P16 Patients discharged as expired who have later encounters ===
+ patients_recorded_expired | with_later_encounters | later_encounters
+---------------------------+-----------------------+------------------
+                      2515 |                  1812 |             9400
+(1 row)
+
+=== P17 Provider department history evidence (encounters since department_id was recorded) ===
+ encounters_with_department | differs_from_provider_current_department
+----------------------------+------------------------------------------
+                      81106 |                                     3649
+(1 row)
+
+ departments |          pattern          | providers
+-------------+---------------------------+-----------
+           2 | alternates back and forth |        27
+           2 | one clean move            |        10
+(2 rows)
+
+=== P18 Readmission definition sensitivity (next encounter within 30 days of discharge) ===
+ discharges_any_type | naive_readmissions | next_is_outpatient | planned | same_day_transfer | next_starts_before_discharge | never_discharged | discharged_in_last_30_days
+---------------------+--------------------+--------------------+---------+-------------------+------------------------------+------------------+----------------------------
+              138123 |              33463 |              19739 |    1645 |                94 |                         1439 |              565 |                       5611
+(1 row)
+
+=== P19 Department coverage per hospital ===
+ hospital_id |      hospital_name      | departments
+-------------+-------------------------+-------------
+           1 | Ridge Memorial Hospital |          12
+           2 | Korle Teaching Hospital |          12
+           3 | Tema General Hospital   |           9
+(3 rows)
+
+ specialty_without_department_at_hospital_3
+--------------------------------------------
+ Neurology
+ Oncology
+ Psychiatry
+(3 rows)
+
+=== P20 Patient age and sex against specialty ===
+       specialty_name       | encounters | adult_patients | male_coded_patients
+----------------------------+------------+----------------+---------------------
+ Obstetrics and Gynaecology |       9754 |           8016 |                3187
+ Paediatrics                |      13262 |          10716 |                4353
+(2 rows)
