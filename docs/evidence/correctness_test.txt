@@ -1,0 +1,7 @@
+           question           | baseline_rows | reporting_rows | mismatched_rows | result
+------------------------------+---------------+----------------+-----------------+--------
+ q1_specialty_volume          |           864 |            864 |               0 | PASS
+ q2_diagnosis_procedure_pairs |            20 |             20 |               0 | PASS
+ q3_readmission_rate          |            12 |             12 |               0 | PASS
+ q4_revenue_by_specialty      |           288 |            288 |               0 | PASS
+(4 rows)

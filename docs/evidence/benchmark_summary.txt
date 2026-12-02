@@ -1,0 +1,19 @@
+
+Query                        Factor Layer     ColdMs WarmMedianMs
+-----                        ------ -----     ------ ------------
+q1_specialty_volume               4 baseline  3209.4       3450.3
+q1_specialty_volume               4 reporting   14.4          3.4
+q1_specialty_volume              12 baseline    5476       4995.2
+q1_specialty_volume              12 reporting   12.3          2.6
+q2_diagnosis_procedure_pairs      4 baseline  3400.5       2838.8
+q2_diagnosis_procedure_pairs      4 reporting   11.8          1.6
+q2_diagnosis_procedure_pairs     12 baseline  4489.7       4264.1
+q2_diagnosis_procedure_pairs     12 reporting   12.8          1.6
+q3_readmission_rate               4 baseline  2530.9       2221.1
+q3_readmission_rate               4 reporting   14.1          1.7
+q3_readmission_rate              12 baseline  4629.1       3907.1
+q3_readmission_rate              12 reporting   13.7          1.8
+q4_revenue_by_specialty           4 baseline  2531.5       1859.7
+q4_revenue_by_specialty           4 reporting   11.4          1.7
+q4_revenue_by_specialty          12 baseline  3021.2       3064.9
+q4_revenue_by_specialty          12 reporting   15.2          1.7

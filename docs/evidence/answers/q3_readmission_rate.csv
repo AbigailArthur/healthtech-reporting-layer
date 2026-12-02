@@ -1,0 +1,13 @@
+specialty_name,literal_discharges,literal_readmissions,literal_rate_pct,refined_discharges,refined_readmissions,refined_rate_pct
+General Surgery,7481,1845,24.7,1331,96,7.2
+Orthopaedics,10606,2502,23.6,1879,133,7.1
+Cardiology,9059,2201,24.3,1564,107,6.8
+Psychiatry,11193,2654,23.7,1918,128,6.7
+Emergency Medicine,12020,2828,23.5,1987,131,6.6
+Pulmonology,11943,2890,24.2,2062,135,6.5
+General Medicine,16230,3917,24.1,2856,182,6.4
+Neurology,9100,2133,23.4,1551,95,6.1
+Obstetrics and Gynaecology,9731,2296,23.6,1665,101,6.1
+Nephrology,12073,2825,23.4,2088,124,5.9
+Paediatrics,13227,3187,24.1,2294,133,5.8
+Oncology,15460,4185,27.1,3375,168,5.0
