@@ -1,0 +1,22 @@
+Before strict refresh: refresh 4, 138688 encounters, finished 2026-12-02 17:11:13.244367+00
+Strict refresh exit code: 3
+
+Refreshing reporting layer; provider department snapshot as of 2026-12-02
+Data-quality gate failed. Problem checks:
+ check_code |                 check_name                  | measured | status
+------------+---------------------------------------------+----------+--------
+ DQ04       | Duplicate bills removed                     |      419 | WARN
+ DQ05       | Bills for encounters not in the extract     |      311 | WARN
+ DQ06       | Encounters for patients not in the extract  |       95 | WARN
+ DQ07       | Encounters for providers not in the extract |      240 | WARN
+ DQ08       | Patients with visits after a recorded death |     1812 | WARN
+ DQ09       | Encounters discharged before admission      |      180 | WARN
+ DQ10       | Encounters never discharged                 |      565 | WARN
+ DQ11       | Bills with a negative charge                |      140 | WARN
+(8 rows)
+
+psql:sql/reporting/refresh_reporting.sql:249: ERROR:  Refresh rolled back; the previous reporting data is unchanged
+CONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE
+
+After strict refresh:  refresh 4, 138688 encounters, finished 2026-12-02 17:11:13.244367+00
+Result: UNCHANGED: the failed refresh was rolled back

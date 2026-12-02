@@ -6,6 +6,11 @@
 \else
     SELECT current_date AS as_of \gset
 \endif
+\if :{?strict}
+    \set strict_mode true
+\else
+    \set strict_mode false
+\endif
 SELECT clock_timestamp() AS refresh_started \gset
 \echo 'Refreshing reporting layer; provider department snapshot as of' :as_of
 
@@ -185,7 +190,64 @@ SELECT :'refresh_started'::timestamptz,
          - (SELECT count(*) FROM fact_bill),
        (SELECT count(*) FROM clinical.billing b
          WHERE NOT EXISTS (SELECT 1 FROM fact_encounter f WHERE f.encounter_id = b.encounter_id)),
-       :provider_moves;
+       :provider_moves
+RETURNING refresh_id \gset
+
+INSERT INTO data_quality_result (refresh_id, check_code, check_name, measured, status)
+SELECT :refresh_id, check_code, check_name, measured,
+       CASE WHEN rule = 'info' THEN 'INFO'
+            WHEN measured = 0 THEN 'PASS'
+            WHEN rule = 'fail' THEN 'FAIL'
+            ELSE 'WARN' END
+FROM (VALUES
+    ('DQ01', 'Encounters not matching the source count',
+     abs((SELECT count(*) FROM clinical.encounters) - (SELECT count(*) FROM fact_encounter))::numeric, 'fail'),
+    ('DQ02', 'Volume summary not matching the encounters',
+     abs((SELECT coalesce(sum(encounters), 0) FROM agg_specialty_month_volume)
+         - (SELECT count(*) FROM fact_encounter))::numeric, 'fail'),
+    ('DQ03', 'Revenue summary not matching the bills',
+     abs((SELECT coalesce(sum(billed_amount), 0) FROM agg_revenue_specialty_month)
+         - (SELECT coalesce(sum(charge_amount), 0) FROM fact_bill))::numeric, 'fail'),
+    ('DQ04', 'Duplicate bills removed',
+     (SELECT duplicate_bills_removed FROM refresh_log WHERE refresh_id = :refresh_id)::numeric, 'warn'),
+    ('DQ05', 'Bills for encounters not in the extract',
+     (SELECT orphan_bills_excluded FROM refresh_log WHERE refresh_id = :refresh_id)::numeric, 'warn'),
+    ('DQ06', 'Encounters for patients not in the extract',
+     (SELECT count(*) FROM fact_encounter WHERE patient_missing)::numeric, 'warn'),
+    ('DQ07', 'Encounters for providers not in the extract',
+     (SELECT count(*) FROM fact_encounter WHERE provider_missing)::numeric, 'warn'),
+    ('DQ08', 'Patients with visits after a recorded death',
+     (SELECT count(DISTINCT f.patient_id)
+      FROM fact_encounter f
+      JOIN (SELECT patient_id, min(discharge_date) AS died_on
+            FROM fact_encounter WHERE discharge_disposition = 'expired'
+            GROUP BY patient_id) d ON d.patient_id = f.patient_id
+      WHERE f.admission_date > d.died_on)::numeric, 'warn'),
+    ('DQ09', 'Encounters discharged before admission',
+     (SELECT count(*) FROM fact_encounter WHERE discharge_before_admission)::numeric, 'warn'),
+    ('DQ10', 'Encounters never discharged',
+     (SELECT count(*) FROM fact_encounter WHERE discharge_date IS NULL)::numeric, 'warn'),
+    ('DQ11', 'Bills with a negative charge',
+     (SELECT count(*) FROM fact_bill WHERE charge_amount < 0)::numeric, 'warn'),
+    ('DQ12', 'Encounters with unknown department',
+     (SELECT count(*) FROM fact_encounter WHERE department_source = 'unknown')::numeric, 'info'),
+    ('DQ13', 'Provider department changes recorded',
+     :provider_moves::numeric, 'info')
+) AS checks (check_code, check_name, measured, rule);
+
+SELECT count(*) FILTER (WHERE status = 'FAIL') > 0
+       OR (:strict_mode AND count(*) FILTER (WHERE status = 'WARN') > 0) AS gate_failed
+FROM data_quality_result
+WHERE refresh_id = :refresh_id \gset
+
+\if :gate_failed
+    \echo 'Data-quality gate failed. Problem checks:'
+    SELECT check_code, check_name, measured, status
+    FROM data_quality_result
+    WHERE refresh_id = :refresh_id AND status IN ('FAIL', 'WARN')
+    ORDER BY check_code;
+    DO $$ BEGIN RAISE EXCEPTION 'Refresh rolled back; the previous reporting data is unchanged'; END $$;
+\endif
 
 COMMIT;
 
@@ -201,3 +263,5 @@ SELECT refresh_id, finished_at - started_at AS duration, source_encounters, fact
 FROM reporting.refresh_log
 ORDER BY refresh_id DESC
 LIMIT 1;
+
+\ir data_trust_scorecard.sql
