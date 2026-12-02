@@ -1,0 +1,43 @@
+# HealthTech reporting lab: one PostgreSQL 16 server.
+# The clinical schema is loaded once (stand-in for the production extract);
+# the reporting layer lives in its own schema and only reads from clinical.
+name: healthtech
+
+services:
+  db:
+    # Exact minor version so a rerun months later uses the same engine.
+    image: postgres:16.16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-healthtech}
+      POSTGRES_USER: ${POSTGRES_USER:-healthtech_admin}
+      # Fails fast with this message if .env is missing or the value is empty.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (copy .env.example)}
+    ports:
+      # Bound to localhost only: the database is not reachable from the network.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # Database files live in a Docker-managed volume (fast, survives restarts).
+      - pgdata:/var/lib/postgresql/data
+      # The project folder, read-only: psql can read data/ and sql/ but the
+      # container can never modify the supplied dataset.
+      - ./:/workspace:ro
+    working_dir: /workspace
+    # Docker's 64 MB default can make parallel queries fail with
+    # "could not resize shared memory segment"; this is a container limit,
+    # not a PostgreSQL setting, so postgresql.conf stays at defaults.
+    shm_size: 256mb
+    # "Modest hardware" from the brief: every benchmark runs under this cap.
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 2g
+    healthcheck:
+      # $$ stops Compose substituting the variables; the container's shell does it.
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
