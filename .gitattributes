@@ -1,0 +1,12 @@
+# Normalise every text file to LF in the repository and the working tree.
+# LF matters because SQL and shell scripts are executed inside the Linux
+# PostgreSQL container.
+* text=auto eol=lf
+
+# Supplied clinical extract: stored byte-for-byte as delivered (CRLF line
+# endings). "binary" stops Git converting line endings, generating diffs,
+# or flagging the CRs as trailing whitespace in `git diff --check`.
+data/raw/*.csv binary
+
+# Windows-only scripts keep CRLF.
+*.ps1 text eol=crlf
