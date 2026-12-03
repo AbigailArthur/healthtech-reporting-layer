@@ -57,9 +57,10 @@ Tested with these versions on Windows 11:
 | PostgreSQL (container image) | 16.16 (`postgres:16.16`, pinned in `compose.yaml`) |
 | Git for Windows | 2.56 |
 | Windows PowerShell | 5.1 |
+| Python | 3.8 or later (standard library only) |
 
-No Python or locally installed PostgreSQL is needed: `psql` runs inside the
-container. Allow about 6 GB of disk for the database at factor 12.
+No locally installed PostgreSQL is needed: `psql` runs inside the container.
+Python is used only by `scripts/answer_questions.py`, with the standard library alone. Allow about 6 GB of disk for the database at factor 12.
 
 ## Setup
 
@@ -96,6 +97,16 @@ docker compose exec -T db psql -U healthtech_admin -d healthtech -X -f sql/repor
 # 5. Prove the reporting layer gives the same answers as the clinical schema
 docker compose exec -T db psql -U healthtech_admin -d healthtech -X -f tests/compare_to_baseline.sql
 ```
+
+### Answer the four questions in one run
+
+```powershell
+python scripts\answer_questions.py                    # reporting layer
+python scripts\answer_questions.py --layer baseline   # clinical schema
+```
+
+Prints each question, its answer (first 15 rows; `--rows` shows more) and the
+database time. Both layers give the same answers; only the time differs.
 
 ### Scaling and benchmarking
 
