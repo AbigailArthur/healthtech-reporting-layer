@@ -1,0 +1,79 @@
+=== How busy is each specialty, month by month?  [baseline: sql/baseline/q1_specialty_volume.sql]
+specialty_name | visit_type | month      | encounters | distinct_patients
+---------------+------------+------------+------------+------------------
+Cardiology     | emergency  | 2024-09-01 |         74 |                74
+Cardiology     | emergency  | 2024-10-01 |         75 |                74
+Cardiology     | emergency  | 2024-11-01 |         80 |                80
+Cardiology     | emergency  | 2024-12-01 |         81 |                80
+Cardiology     | emergency  | 2025-01-01 |         67 |                67
+Cardiology     | emergency  | 2025-02-01 |         69 |                69
+Cardiology     | emergency  | 2025-03-01 |         85 |                85
+Cardiology     | emergency  | 2025-04-01 |         70 |                70
+Cardiology     | emergency  | 2025-05-01 |         91 |                91
+Cardiology     | emergency  | 2025-06-01 |         81 |                81
+Cardiology     | emergency  | 2025-07-01 |         71 |                71
+Cardiology     | emergency  | 2025-08-01 |         73 |                73
+Cardiology     | emergency  | 2025-09-01 |         81 |                80
+Cardiology     | emergency  | 2025-10-01 |         84 |                84
+Cardiology     | emergency  | 2025-11-01 |         85 |                84
+... 849 more rows. Full answer: docs/evidence/answers/q1_specialty_volume.csv
+(864 rows)   database time: 553.584 ms
+
+=== What conditions and treatments go together?  [baseline: sql/baseline/q2_diagnosis_procedure_pairs.sql]
+icd10_code | cpt_code | encounters
+-----------+----------+-----------
+C50911     |    96413 |       1619
+N390       |    99213 |        897
+I10        |    99213 |        863
+I509       |    27130 |        843
+J449       |    99213 |        840
+B509       |    59400 |        839
+E785       |    99213 |        839
+O80        |    90837 |        838
+I10        |    90471 |        835
+Z3800      |    36415 |        831
+N183       |    27130 |        828
+K3580      |    71046 |        827
+Z3800      |    85025 |        827
+R079       |    71046 |        825
+C50911     |    90837 |        824
+... 5 more rows. Full answer: docs/evidence/answers/q2_diagnosis_procedure_pairs.csv
+(20 rows)   database time: 769.562 ms
+
+=== Which specialties keep readmitting patients?  [baseline: sql/baseline/q3_readmission_rate.sql]
+specialty_name             | literal_discharges | literal_readmissions | literal_rate_pct | refined_discharges | refined_readmissions | refined_rate_pct
+---------------------------+--------------------+----------------------+------------------+--------------------+----------------------+-----------------
+General Surgery            |               7481 |                 1845 |             24.7 |               1331 |                   96 |              7.2
+Orthopaedics               |              10606 |                 2502 |             23.6 |               1879 |                  133 |              7.1
+Cardiology                 |               9059 |                 2201 |             24.3 |               1564 |                  107 |              6.8
+Psychiatry                 |              11193 |                 2654 |             23.7 |               1918 |                  128 |              6.7
+Emergency Medicine         |              12020 |                 2828 |             23.5 |               1987 |                  131 |              6.6
+Pulmonology                |              11943 |                 2890 |             24.2 |               2062 |                  135 |              6.5
+General Medicine           |              16230 |                 3917 |             24.1 |               2856 |                  182 |              6.4
+Neurology                  |               9100 |                 2133 |             23.4 |               1551 |                   95 |              6.1
+Obstetrics and Gynaecology |               9731 |                 2296 |             23.6 |               1665 |                  101 |              6.1
+Nephrology                 |              12073 |                 2825 |             23.4 |               2088 |                  124 |              5.9
+Paediatrics                |              13227 |                 3187 |             24.1 |               2294 |                  133 |              5.8
+Oncology                   |              15460 |                 4185 |             27.1 |               3375 |                  168 |              5.0
+(12 rows)   database time: 264.044 ms
+
+=== Where does the money come from?  [baseline: sql/baseline/q4_revenue_by_specialty.sql]
+specialty_name | month      | billed_amount | paid_amount
+---------------+------------+---------------+------------
+Cardiology     | 2024-09-01 |     756426.99 |   525426.71
+Cardiology     | 2024-10-01 |     707618.49 |   486970.52
+Cardiology     | 2024-11-01 |     727261.31 |   523927.47
+Cardiology     | 2024-12-01 |     699772.00 |   486567.21
+Cardiology     | 2025-01-01 |     895890.07 |   658404.25
+Cardiology     | 2025-02-01 |     568313.34 |   379124.71
+Cardiology     | 2025-03-01 |     784718.50 |   525505.00
+Cardiology     | 2025-04-01 |     742853.48 |   476628.90
+Cardiology     | 2025-05-01 |     822566.88 |   562896.60
+Cardiology     | 2025-06-01 |     686022.11 |   507797.91
+Cardiology     | 2025-07-01 |     538486.62 |   424073.24
+Cardiology     | 2025-08-01 |     884064.51 |   593280.14
+Cardiology     | 2025-09-01 |     832245.26 |   629773.25
+Cardiology     | 2025-10-01 |     563674.48 |   381610.74
+Cardiology     | 2025-11-01 |     645814.38 |   393970.12
+... 273 more rows. Full answer: docs/evidence/answers/q4_revenue_by_specialty.csv
+(288 rows)   database time: 235.695 ms

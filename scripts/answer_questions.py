@@ -7,8 +7,9 @@ the first --rows rows; the full answers are in docs/evidence/answers/.
 Uses only the Python standard library; psql runs inside the Docker container.
 
 Usage (from anywhere in the repository):
-    python scripts/answer_questions.py
-    python scripts/answer_questions.py --layer baseline --rows 30
+    python scripts/answer_before.py     # clinical schema as-is
+    python scripts/answer_after.py      # reporting layer
+    python scripts/answer_questions.py --layer baseline --rows 30 --save out.txt
 """
 
 import argparse
@@ -75,13 +76,21 @@ def format_table(header, rows):
     return "\n".join(lines)
 
 
-def main():
+def main(fixed_layer=None):
+    """Parse options and answer the questions; fixed_layer is set by the wrappers."""
     parser = argparse.ArgumentParser(description="Answer the four leadership questions.")
-    parser.add_argument("--layer", choices=["reporting", "baseline"], default="reporting",
-                        help="reporting layer (default) or the clinical schema")
+    if fixed_layer is None:
+        parser.add_argument("--layer", choices=["reporting", "baseline"], default="reporting",
+                            help="reporting layer (default) or the clinical schema")
     parser.add_argument("--rows", type=int, default=15,
                         help="rows to show per answer (default 15)")
+    parser.add_argument("--save", metavar="PATH",
+                        help="also write the output to this file (UTF-8, LF)")
     args = parser.parse_args()
+    if fixed_layer is not None:
+        args.layer = fixed_layer
+
+    output = []
 
     for name, question in QUESTIONS:
         query_file = f"sql/{args.layer}/{name}.sql"
@@ -92,12 +101,20 @@ def main():
         except (RuntimeError, OSError) as error:
             sys.exit(str(error))
 
-        print(f"\n=== {question}  [{args.layer}: {query_file}]")
-        print(format_table(header, rows[:args.rows]))
+        section = [f"=== {question}  [{args.layer}: {query_file}]",
+                   format_table(header, rows[:args.rows])]
         if len(rows) > args.rows:
-            print(f"... {len(rows) - args.rows} more rows. "
-                  f"Full answer: docs/evidence/answers/{name}.csv")
-        print(f"({len(rows)} rows)   database time: {time_text}")
+            section.append(f"... {len(rows) - args.rows} more rows. "
+                           f"Full answer: docs/evidence/answers/{name}.csv")
+        section.append(f"({len(rows)} rows)   database time: {time_text}")
+        print("\n" + "\n".join(section), flush=True)
+        output.extend(section + [""])
+
+    if args.save:
+        save_path = REPO_ROOT / args.save
+        with open(save_path, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write("\n".join(output).rstrip("\n") + "\n")
+        print(f"\nSaved to {args.save}")
 
 
 if __name__ == "__main__":

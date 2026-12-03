@@ -98,15 +98,18 @@ docker compose exec -T db psql -U healthtech_admin -d healthtech -X -f sql/repor
 docker compose exec -T db psql -U healthtech_admin -d healthtech -X -f tests/compare_to_baseline.sql
 ```
 
-### Answer the four questions in one run
+### Answer the four questions: before and after
 
 ```powershell
-python scripts\answer_questions.py                    # reporting layer
-python scripts\answer_questions.py --layer baseline   # clinical schema
+python scripts\answer_before.py   # clinical schema as-is (deliverable 1)
+python scripts\answer_after.py    # reporting layer (deliverable 2)
 ```
 
-Prints each question, its answer (first 15 rows; `--rows` shows more) and the
-database time. Both layers give the same answers; only the time differs.
+Each prints the four questions, their answers (first 15 rows; `--rows` shows
+more) and the database time. The answers are identical; only the time differs.
+`--save PATH` also writes the output to a file; the saved runs are in
+`docs/evidence/answers_baseline_run.txt` and `docs/evidence/answers_reporting_run.txt`.
+Both use the shared `scripts/answer_questions.py`.
 
 ### Scaling and benchmarking
 
