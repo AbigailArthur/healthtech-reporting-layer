@@ -21,7 +21,7 @@ never writes to the clinical data, and refreshes nightly with built-in checks.
 | ERDs: source and reporting schema, plus the refresh data flow | [`docs/erd/`](docs/erd/) (images below) |
 | DDL | [`sql/reporting/create_reporting_schema.sql`](sql/reporting/create_reporting_schema.sql) |
 | Load logic with refresh behaviour | [`sql/reporting/refresh_reporting.sql`](sql/reporting/refresh_reporting.sql) |
-| Four questions re-answered, with timings | [`sql/reporting/`](sql/reporting/), [`docs/evidence/benchmark_summary.txt`](docs/evidence/benchmark_summary.txt) |
+| Four questions re-answered, with timings, explained for a non-DBA | [`docs/reporting_layer_results.md`](docs/reporting_layer_results.md), [`sql/reporting/`](sql/reporting/), [`docs/evidence/benchmark_summary.txt`](docs/evidence/benchmark_summary.txt) |
 | ADRs (grain, many-to-many, pre-computation, provider history, refresh) | [`docs/adr/`](docs/adr/) |
 | Provider history: what is recoverable, with confidence | [`docs/adr/ADR-004-provider-department-history.md`](docs/adr/ADR-004-provider-department-history.md) |
 | NoSQL memo | [`docs/nosql_memo.md`](docs/nosql_memo.md) |

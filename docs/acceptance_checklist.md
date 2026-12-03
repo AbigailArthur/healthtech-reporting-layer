@@ -16,6 +16,7 @@ actually run and its output inspected.
 | DDL on PostgreSQL | `sql/reporting/create_reporting_schema.sql` | Created 14 tables and 4 views; refusal guard tested | Commit `a6d1e7a` | Done |
 | Load logic with refresh behaviour | `sql/reporting/refresh_reporting.sql` | Refreshed at factors 1, 4, 12; rerun gives identical results | `reporting.refresh_log` | Done |
 | Four questions re-answered on the layer, with timings | `sql/reporting/q1-q4` | Same benchmark method, factors 4 and 12 | `docs/evidence/benchmark_summary.txt` | Done |
+| Re-answers explained for a smart non-DBA | `docs/reporting_layer_results.md`, `scripts/answer_before.py`, `scripts/answer_after.py` | Before and after runs saved; identical answers | `docs/evidence/answers_baseline_run.txt`, `docs/evidence/answers_reporting_run.txt` | Done |
 | Layer gives the same answers as the clinical schema | `tests/compare_to_baseline.sql` | 4/4 PASS at factors 1, 4, 12; sabotaged query correctly FAILS | `docs/evidence/correctness_test.txt` | Done |
 | ADR: what one row of the central table means | `docs/adr/ADR-001-fact-grain.md` | Reviewed against DDL | - | Done |
 | ADR: diagnosis-procedure many-to-many | `docs/adr/ADR-002-diagnosis-procedure-bridge.md` | Reviewed against DDL | - | Done |
