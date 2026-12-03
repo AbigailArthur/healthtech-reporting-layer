@@ -12,7 +12,7 @@ actually run and its output inspected.
 | Baseline timings at default factor and 3x | `scripts/benchmark.ps1` | 1 cold + 5 warm runs per query | `benchmarks/results.csv`, `docs/evidence/benchmark_summary.txt` | Done |
 | Findings memo: every problem, how detected, impact, ranked by risk | `docs/findings.md` | Every count traced to a profiling check P01-P20 | `docs/evidence/profiling_results.txt` | Done |
 | Things that look wrong but are not | `docs/findings.md` section 3 | Six cases with reasons | `docs/findings.md` | Done |
-| ERD of the source system and the design | `docs/erd/generate_erd.sql`, `docs/erd/healthtech_erd.drawio` | Generated from the database catalog; 8 + 15 tables, 9 + 15 relationships, no broken links | `docs/erd/` | Done (PNG exports pending) |
+| ERD of the source system and the design | `docs/erd/generate_erd.sql`, `docs/erd/healthtech_erd.drawio` | Generated from the database catalog; 8 + 15 tables, 9 + 15 relationships, no broken links | `docs/erd/` | Done |
 | DDL on PostgreSQL | `sql/reporting/create_reporting_schema.sql` | Created 14 tables and 4 views; refusal guard tested | Commit `a6d1e7a` | Done |
 | Load logic with refresh behaviour | `sql/reporting/refresh_reporting.sql` | Refreshed at factors 1, 4, 12; rerun gives identical results | `reporting.refresh_log` | Done |
 | Four questions re-answered on the layer, with timings | `sql/reporting/q1-q4` | Same benchmark method, factors 4 and 12 | `docs/evidence/benchmark_summary.txt` | Done |
@@ -38,7 +38,7 @@ actually run and its output inspected.
 | Provider department history tracked from now on | `reporting.provider_department_history` | Type 2 test (move, move back) | ADR-004 | Done |
 | Holds at next year's scale and 3x | Pre-computed summaries | Reporting timings flat from factor 4 to 12; refresh 58 s and 3 min 7 s | `docs/evidence/benchmark_summary.txt` | Done |
 | Refreshed on a documented schedule | `scripts/run_refresh.ps1`, Windows Task Scheduler, README | Task registered; run of 3 Dec 07:31 succeeded (result 0, refresh 7) | `reporting.refresh_log` | Partly: automatic 02:00 run not yet observed (laptop asleep on 3 Dec) |
-| Understandable from a diagram and rationale | Data-flow page of the ERD; ADR-005 | - | `docs/erd/` | Done (PNG pending) |
+| Understandable from a diagram and rationale | Data-flow page of the ERD; ADR-005 | - | `docs/erd/` | Done |
 
 ## Rubric
 
@@ -69,9 +69,12 @@ actually run and its output inspected.
 
 ## Open items
 
-1. **Export the three ERD pages as PNG** into `docs/erd/`. The README displays them.
-2. **Observe an automatic nightly run.** The task now catches up after sleep
+1. **Export the three## Open items
+
+1. **Observe an automatic nightly run.** The task now catches up after sleep
    (`-StartWhenAvailable`); confirm a refresh near 02:00 in `reporting.refresh_log`.
-3. **VS Code shows false SQL errors** from an extension using another SQL dialect.
+2. **VS Code shows false SQL errors** from an extension using another SQL dialect.
    This does not affect the results; configure the extension for PostgreSQL.
-4. **Push to GitHub** and confirm the README renders.
+
+Completed since the first draft: ERD images exported (`docs/erd/*.png`) and the
+repository pushed to GitHub, where the README renders.
