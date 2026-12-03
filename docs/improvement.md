@@ -56,6 +56,27 @@ value, its value at the previous refresh, the change, and a status.
 - with **strict mode** (`-v strict=1`), any **WARN** also rolls it back, for the
   refresh before a board meeting when only clean data should be published.
 
+## What the scorecard looks like
+
+Snapshot after refresh 7 (03 Dec 2026 07:32 UTC), on the supplied extract:
+
+| Code | Check | Measured | Previous | Change | Status |
+|---|---|---:|---:|---:|---|
+| DQ00 | Hours since last successful refresh | 6.8 |  |  | **PASS** |
+| DQ01 | Encounters not matching the source count | 0 | 0 | 0 | **PASS** |
+| DQ02 | Volume summary not matching the encounters | 0 | 0 | 0 | **PASS** |
+| DQ03 | Revenue summary not matching the bills | 0.00 | 0.00 | 0.00 | **PASS** |
+| DQ04 | Duplicate bills removed | 419 | 419 | 0 | **WARN** |
+| DQ05 | Bills for encounters not in the extract | 311 | 311 | 0 | **WARN** |
+| DQ06 | Encounters for patients not in the extract | 95 | 95 | 0 | **WARN** |
+| DQ07 | Encounters for providers not in the extract | 240 | 240 | 0 | **WARN** |
+| DQ08 | Patients with visits after a recorded death | 1812 | 1812 | 0 | **WARN** |
+| DQ09 | Encounters discharged before admission | 180 | 180 | 0 | **WARN** |
+| DQ10 | Encounters never discharged | 565 | 565 | 0 | **WARN** |
+| DQ11 | Bills with a negative charge | 140 | 140 | 0 | **WARN** |
+| DQ12 | Encounters with unknown department | 5392 | 5392 | 0 | **INFO** |
+| DQ13 | Provider department changes recorded | 0 | 0 | 0 | **INFO** |
+
 ## How the team uses it
 
 Each morning, or before a meeting:
