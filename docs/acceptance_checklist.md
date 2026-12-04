@@ -38,7 +38,7 @@ actually run and its output inspected.
 | Supplied data not modified | `data/raw/`, read-only container mount | SHA-256 of all 9 files matched the bundle; write in the container failed with `Read-only file system` | Commit `00af528` | Done |
 | Provider department history tracked from now on | `reporting.provider_department_history` | Type 2 test (move, move back) | ADR-004 | Done |
 | Holds at next year's scale and 3x | Pre-computed summaries | Reporting timings flat from factor 4 to 12; refresh 58 s and 3 min 7 s | `docs/evidence/benchmark_summary.txt` | Done |
-| Refreshed on a documented schedule | `scripts/run_refresh.ps1`, Windows Task Scheduler, README | Task registered; run of 3 Dec 07:31 succeeded (result 0, refresh 7) | `reporting.refresh_log` | Partly: automatic 02:00 run not yet observed (laptop asleep on 3 Dec) |
+| Refreshed on a documented schedule | `scripts/run_refresh.ps1`, Windows Task Scheduler, README | Task registered; run of 3 Dec 07:31 succeeded (result 0, refresh 7) | `reporting.refresh_log` | Partly: runs correctly when started (3 Dec 07:31 and 4 Dec 05:39, result 0, logged). The scheduled 02:00 runs on 3 and 4 Dec were skipped by the Windows on-battery rule; fixed on 4 Dec. In production the job belongs on an always-on server. |
 | Understandable from a diagram and rationale | Data-flow page of the ERD; ADR-005 | - | `docs/erd/` | Done |
 
 ## Rubric
@@ -72,8 +72,8 @@ actually run and its output inspected.
 
 1. **Export the three## Open items
 
-1. **Observe an automatic nightly run.** The task now catches up after sleep
-   (`-StartWhenAvailable`); confirm a refresh near 02:00 in `reporting.refresh_log`.
+1. **Observe an automatic nightly run.** On-battery runs are now allowed and the task
+   wakes the machine; confirm a refresh near 02:00 on 5 Dec in `reporting.refresh_log`.
 2. **VS Code shows false SQL errors** from an extension using another SQL dialect.
    This does not affect the results; configure the extension for PostgreSQL.
 

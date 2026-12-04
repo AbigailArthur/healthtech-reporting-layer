@@ -146,13 +146,15 @@ Nightly at 02:00, through Windows Task Scheduler. `scripts/run_refresh.ps1` runs
 the refresh, saves its output to `logs/` (git-ignored) and exits non-zero if the
 refresh failed or its safety gate rolled it back.
 
-Register the task once. Docker Desktop must be running; if the machine is asleep
-at 02:00, `-StartWhenAvailable` runs the refresh as soon as it wakes:
+Register the task once. Docker Desktop must be running. The settings let the task
+run on battery, wake the machine at 02:00, and catch up if 02:00 was missed;
+Windows' default skips scheduled tasks on battery, which skipped the first two
+nightly runs on a laptop:
 
 ```powershell
 $action  = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$PWD\scripts\run_refresh.ps1`""
 $trigger = New-ScheduledTaskTrigger -Daily -At 2am
-$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -WakeToRun
 Register-ScheduledTask -TaskName 'HealthTech reporting refresh' -Action $action -Trigger $trigger -Settings $settings -Description 'Nightly rebuild of the reporting schema'
 ```
 
