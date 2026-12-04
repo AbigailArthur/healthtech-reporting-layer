@@ -75,6 +75,18 @@ docker compose up -d --wait      # PostgreSQL 16.16, capped at 2 CPUs / 2 GB
 machine (`127.0.0.1:5432`) and mounts the project read-only, so it cannot change
 the supplied data in `data/raw/`.
 
+## Run everything
+
+```powershell
+python run_all.py                       # safe: refresh, prove, answer before/after, scorecard
+python run_all.py --from-scratch --yes  # also reload the data and rebuild the schema
+```
+
+Each step prints OK or FAILED with its time, and the run stops at the first
+failure. `--from-scratch` drops the provider department history, so back it up
+first (see "Before rebuilding the reporting schema"). The steps it runs are the
+ones listed under Run order below.
+
 ## Run order
 
 Every script is safe to re-run. Scripts that drop data refuse to run without an

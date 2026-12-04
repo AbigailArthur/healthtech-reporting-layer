@@ -66,7 +66,7 @@ actually run and its output inspected.
 | No patient identifiers in shared output | Profiling and answers print counts and codes only | Done |
 | Versions pinned | `postgres:16.16`, `alpine:3.20`, README prerequisites | Done |
 | Secrets not committed | `.env` git-ignored; `.env.example` has no password | Done |
-| Single entry point for setup | README run order | Done |
+| Single entry point for setup | `python run_all.py` (stops at the first failure; tested in default, from-scratch and failure cases) | Done |
 
 ## Open items
 
