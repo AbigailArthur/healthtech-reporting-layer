@@ -1,3 +1,7 @@
+-- Create the reporting schema (dimensions, facts, bridges, summaries, views, history).
+-- Drops the schema and its provider history first; back up the history (README).
+-- Run: psql -v confirm_rebuild=1 -f sql/reporting/create_reporting_schema.sql
+
 \set QUIET on
 \set ON_ERROR_STOP on
 \pset pager off

@@ -1,3 +1,7 @@
+-- Copy patients and their encounters, diagnoses, procedures and bills N times under
+-- new IDs, to time queries at larger volumes. Re-runnable; factor 1 restores the extract.
+-- Run: psql -v factor=4 -f sql/clinical/scale_clinical.sql
+
 \set QUIET on
 \set ON_ERROR_STOP on
 \pset pager off

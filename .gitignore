@@ -1,9 +1,6 @@
 # Secrets — real credentials live only in .env, which is never committed.
 .env
 
-# Generated data — reproducible from data/raw with scripts/scale_up.py.
-data/scaled/
-
 # Python
 __pycache__/
 *.pyc

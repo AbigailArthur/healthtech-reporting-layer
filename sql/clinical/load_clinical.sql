@@ -1,3 +1,7 @@
+-- Load the supplied clinical extract into the clinical schema, all or nothing:
+-- the schema rebuild and all eight COPY commands run in one transaction.
+-- Run: psql -v confirm_reload=1 -f sql/clinical/load_clinical.sql  (optional: -v data_dir=<folder>)
+
 \set ON_ERROR_STOP on
 \pset pager off
 

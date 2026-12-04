@@ -1,3 +1,8 @@
+-- Nightly refresh: rebuild facts, bridges and summaries from the clinical schema in one
+-- transaction, as reporting_refresh (read-only on clinical); record provider moves and
+-- 13 data-quality checks; roll back if a check fails (or any warns with -v strict=1).
+-- Run: psql -f sql/reporting/refresh_reporting.sql   Design: docs/adr/ADR-005.
+
 \set QUIET on
 \set ON_ERROR_STOP on
 \pset pager off

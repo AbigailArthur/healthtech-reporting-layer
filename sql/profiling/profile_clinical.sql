@@ -1,3 +1,6 @@
+-- Data-quality checks P01-P20 on the clinical schema; prints counts only, no patient data.
+-- Run at factor 1. Output: docs/evidence/profiling_results.txt; findings: docs/findings.md.
+
 \set QUIET on
 \set ON_ERROR_STOP on
 \pset pager off

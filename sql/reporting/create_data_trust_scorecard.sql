@@ -1,3 +1,6 @@
+-- Create the data-quality results table and the v_data_trust_scorecard view.
+-- Safe to re-run; keeps existing results. See docs/improvement.md.
+
 \set QUIET on
 \set ON_ERROR_STOP on
 \pset pager off
